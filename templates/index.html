@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resume screening</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#1d1b4b; --violet:#5b45e0; --lilac:#efecff; --mint:#8ff0c4; --muted:#6a6890; --bad:#b3261e; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; padding:40px 16px; font-family:Outfit, system-ui, sans-serif; color:var(--night);
+         background:linear-gradient(160deg, var(--night) 0, var(--violet) 320px, var(--lilac) 320px); background-color:var(--lilac); background-repeat:no-repeat; }
+  main { max-width:620px; margin:auto; }
+  header { color:#fff; text-align:center; margin-bottom:28px; }
+  h1 { margin:0; font-size:clamp(2rem, 7vw, 3rem); }
+  header p { margin:8px 0 0; opacity:.85; }
+  .card { background:#fff; border-radius:20px; padding:28px; box-shadow:0 18px 40px #1d1b4b33; margin-bottom:20px; }
+  .drop { position:relative; display:block; text-align:center; padding:36px 16px; border:2px dashed var(--violet); border-radius:14px; background:var(--lilac); transition:.2s; }
+  .drop.over, .drop:hover { background:#e2dcff; }
+  .drop:focus-within { outline:3px solid var(--night); }
+  .drop input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+  .drop strong { display:block; font-size:1.15rem; overflow-wrap:anywhere; }
+  .drop span { color:var(--muted); font-size:.9rem; }
+  svg { width:44px; height:44px; fill:none; stroke:var(--violet); stroke-width:1.8; margin-bottom:8px; }
+  button { width:100%; margin-top:18px; padding:15px; border:0; border-radius:12px; background:var(--violet); color:#fff; font:700 1.05rem Outfit, system-ui, sans-serif; cursor:pointer; }
+  button:hover { background:var(--night); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .error { color:var(--bad); border-left:6px solid var(--bad); }
+  .verdict { background:var(--night); color:#fff; border-radius:14px; padding:22px; text-align:center; }
+  .verdict span { opacity:.75; }
+  .verdict strong { display:block; margin-top:4px; font-size:2rem; color:var(--mint); overflow-wrap:anywhere; }
+  dl { margin:20px 0 0; display:grid; grid-template-columns:auto 1fr; gap:14px 24px; }
+  dt { color:var(--muted); }
+  dd { margin:0; font-weight:500; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Resume screening</h1>
+    <p>Upload a resume to see the candidate’s details and predicted category.</p>
+  </header>
+
+  <form class="card" method="post" enctype="multipart/form-data">
+    <label class="drop">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M4 16v4h16v-4"/></svg>
+      <strong id="filename">Drop a resume here or click to browse</strong>
+      <span>PDF, DOCX or TXT, up to 5 MB</span>
+      <input type="file" name="resume" accept=".pdf,.docx,.txt" required>
+    </label>
+    <button type="submit">Screen resume</button>
+  </form>
+
+  {% if error %}<div class="card error" role="alert">{{ error }}</div>{% endif %}
+
+  {% if result %}
+  <section class="card">
+    <div class="verdict"><span>Predicted category</span><strong>{{ result.prediction }}</strong></div>
+    <dl>
+      <dt>Name</dt><dd>{{ result.name }}</dd>
+      <dt>Email</dt><dd>{{ result.email }}</dd>
+      <dt>Phone</dt><dd>{{ result.phone }}</dd>
+    </dl>
+  </section>
+  {% endif %}
+</main>
+<script>
+  const drop = document.querySelector('.drop'), input = drop.querySelector('input');
+  input.addEventListener('change', () => {
+    if (input.files[0]) document.getElementById('filename').textContent = input.files[0].name;
+  });
+  ['dragenter', 'dragover'].forEach(e => input.addEventListener(e, () => drop.classList.add('over')));
+  ['dragleave', 'drop'].forEach(e => input.addEventListener(e, () => drop.classList.remove('over')));
+  document.querySelector('form').addEventListener('submit', e => {
+    const button = e.target.querySelector('button');
+    button.disabled = true;
+    button.textContent = 'Screening…';
+  });
+</script>
+</body>
+</html>
