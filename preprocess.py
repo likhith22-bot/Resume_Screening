@@ -25,6 +25,7 @@ def convert_to_lower(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def remove_punctuation(x_train):
     try:
@@ -37,6 +38,7 @@ def remove_punctuation(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def word_tokenize(x_train):
     try:
@@ -47,6 +49,7 @@ def word_tokenize(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def stop_words_removal(x_train):
     try:
@@ -65,6 +68,7 @@ def stop_words_removal(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def lemmatize(x_train):
     try:
@@ -82,6 +86,7 @@ def lemmatize(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def preprocess1(x_train):
     try:
@@ -100,6 +105,7 @@ def preprocess1(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def tfidf_train(x_train):
     try:
@@ -112,6 +118,7 @@ def tfidf_train(x_train):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise
 
 def tfidf_predict(x_train, tfidf_obj):
     try:
@@ -122,3 +129,4 @@ def tfidf_predict(x_train, tfidf_obj):
     except Exception as e:
         er_type, er_msg, er_line = sys.exc_info()
         logger.info(f'Error line {er_line.tb_lineno}: error type {er_type} due to:{er_msg}')
+        raise

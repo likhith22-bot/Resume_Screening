@@ -77,8 +77,13 @@ def predict(text):
 
     x = preprocess1(x)
 
-    tfidf_obj = joblib.load("tfidf.pkl")
-    model = joblib.load("Model.pkl")
+    # tfidf_obj = joblib.load("tfidf.pkl")
+    # model = joblib.load("Model.pkl")
+    with open('tfidf.pkl', 'rb') as f:
+        tfidf_obj = pickle.load(f)
+    with open('Model.pkl', 'rb') as m:
+        model = pickle.load(m)
+
 
     x = tfidf_predict(x, tfidf_obj)
 
