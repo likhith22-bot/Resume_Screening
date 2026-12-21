@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pickle
 import warnings
 import sys
 warnings.filterwarnings('ignore')
@@ -18,9 +19,10 @@ def tfidf(x_train, x_test):
             x_test[i] = ' '.join(x_test[i])
 
         tfidf_obj = TfidfVectorizer()
-
         x_train = tfidf_obj.fit_transform(x_train)
         x_test = tfidf_obj.transform(x_test)
+        with open('tfidf.pkl', 'wb') as f:
+            pickle.dump(tfidf_obj, f)
         logger.info(f'Training data after TF-IDF vectorization:\n{x_train[:2].toarray()}')
         logger.info(f'Test data after TF-IDF vectorization:\n{x_test[:2].toarray()}')
         return x_train.toarray(), x_test.toarray()
